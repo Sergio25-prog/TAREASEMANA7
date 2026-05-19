@@ -1,0 +1,111 @@
+/* ==========================================================================
+   1. VARIABLES Y RESETEO (Mobile First)
+   ========================================================================== */
+:root {
+    --primary: #1a365d;    /* Azul Marino */
+    --secondary: #3182ce;  /* Azul Brillante */
+    --accent: #ed8936;     /* Naranja para Ofertas */
+    --bg: #f7fafc;         /* Gris muy claro */
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: #2d3748;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.main-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA DE CUADRÍCULA (Layout Base - Celulares)
+   ========================================================================== */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Una sola columna por defecto */
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estilos de las cajas (Tarjetas) */
+.caja {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.caja h3 { color: var(--secondary); margin-bottom: 10px; }
+
+/* Colores específicos para distinguir secciones */
+.quienes { background-color: var(--primary); color: white; }
+.quienes h2 { color: white; }
+.ofertas { border: 2px solid var(--accent); background-color: #fffaf0; }
+.placeholder-media { background: #edf2f7; padding: 40px; border-radius: 4px; }
+
+/* ==========================================================================
+   3. MEDIA QUERY - PANTALLAS ANCHAS (Escritorio)
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+    .grid-container {
+        /* Configuración de 6 columnas para permitir divisiones de 1/2, 1/3 y 1/6 */
+        grid-template-columns: repeat(6, 1fr);
+        
+        /* Mapeo visual de la cuadrícula solicitado en la tarea */
+        grid-template-areas:
+            "somos somos somos somos somos somos"
+            "celu celu lap lap con con"
+            "serv serv serv off off off"
+            "vid vid vid form form form";
+    }
+
+    /* Asignación de cada sección a su área correspondiente */
+    .quienes    { grid-area: somos; }
+    .celulares  { grid-area: celu; }
+    .laptops    { grid-area: lap; }
+    .consoles   { grid-area: con; }
+    .servicios  { grid-area: serv; }
+    .ofertas    { grid-area: off; }
+    .videos     { grid-area: vid; }
+    .formulario { grid-area: form; }
+
+    .caja:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+}
+
+/* ==========================================================================
+   4. MEDIA QUERY - IMPRESIÓN (Blanco y Negro)
+   ========================================================================== */
+@media print {
+    body { background-color: white; color: black; padding: 0; }
+    
+    .grid-container { display: block; } /* Layout simple para papel */
+    
+    .caja {
+        border: 1px solid black;
+        background: white !important;
+        color: black !important;
+        margin-bottom: 10px;
+        box-shadow: none;
+    }
+
+    .main-title, .footer-info { color: black; }
+}

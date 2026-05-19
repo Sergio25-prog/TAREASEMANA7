@@ -1,0 +1,54 @@
+/* Base para móviles */
+body { background: #e5e5e5; padding: 20px; font-family: sans-serif; }
+.contenedor { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.item { background: white; padding: 20px; border: 1px solid #999; text-align: center; }
+
+/* Diseño para pantallas anchas */
+@media screen and (min-width: 768px) {
+    .contenedor {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+            "somos somos somos"
+            "cel lap con"
+            "ser ser off"
+            "vid vid for";
+    }
+    .q-somos { grid-area: somos; }
+    .celulares { grid-area: cel; }
+    .laptops { grid-area: lap; }
+    .consolas { grid-area: con; }
+    .servicios { grid-area: ser; }
+    .ofertas { grid-area: off; }
+    .videos { grid-area: vid; }
+    .formulario { grid-area: for; }
+}
+
+/* Modo Impresión */
+
+/* Este bloque va al puro final del archivo */
+@media print {
+    /* Forzamos que el fondo sea blanco y el texto negro */
+    body { 
+        background-color: white !important; 
+        color: black !important; 
+        padding: 0;
+    }
+
+    /* Quitamos colores, sombras y bordes de colores a las cajas */
+    .caja { 
+        border: 1px solid black !important; 
+        background-color: white !important; 
+        color: black !important;
+        box-shadow: none !important; 
+         
+    /* ... tus estilos anteriores ... */
+     /* Obliga a la caja a estirarse al máximo del área asignada */
+}
+   
+
+    /* Opcional: Si quieres que el bloque "Quienes somos" no sea negro sólido al imprimir */
+    .quienes {
+        background-color: #eeeeee !important; /* Un gris muy suave para ahorrar tinta */
+        color: black !important;
+    }
+}
