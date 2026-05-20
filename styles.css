@@ -1,54 +1,92 @@
 /* Base para móviles */
-body { background: #e5e5e5; padding: 20px; font-family: sans-serif; }
-.contenedor { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.item { background: white; padding: 20px; border: 1px solid #999; text-align: center; }
+  body { 
+    background: #e5e5e5; 
+    padding: 20px; 
+    font-family: sans-serif; 
+}
+/* Contenedor principal: 1 columna en celulares */
+.contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
-/* Diseño para pantallas anchas */
+/* Cajas estandarizadas para simetría perfecta */
+.item {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #333333;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    
+    /* TRUCO DE SIMETRÍA: Esto fuerza a que las cajas midan lo mismo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px; 
+}
+
+/* Colores para darle el toque "bonito" que te gustó */
+.q-somos { background-color: #1a365d; color: white; }
+.celulares { border-top: 4px solid #3182ce; }
+.laptops { border-top: 4px solid #3182ce; }
+.consolas { border-top: 4px solid #3182ce; }
+.servicios { background-color: #ebf8ff; }
+.ofertas { background-color: #fffaf0; border: 2px solid #ed8936; }
+.videos { background-color: #edf2f7; }
+.formulario { background-color: #edf2f7; }
+
+/* =========================================
+   2. ESCRITORIO (Diseño de 6 columnas)
+   ========================================= */
 @media screen and (min-width: 768px) {
     .contenedor {
-        grid-template-columns: repeat(3, 1fr);
+        /* Dividimos en 6 columnas exactamente iguales */
+        grid-template-columns: repeat(6, 1fr);
+        
+        /* El mapa de la tienda */
         grid-template-areas:
-            "somos somos somos"
-            "cel lap con"
-            "ser ser off"
-            "vid vid for";
+            "somos somos somos somos somos somos"
+            "celu celu lap lap con con"
+            "serv serv serv off off off"
+            "vid vid vid form form form";
     }
-    .q-somos { grid-area: somos; }
-    .celulares { grid-area: cel; }
-    .laptops { grid-area: lap; }
-    .consolas { grid-area: con; }
-    .servicios { grid-area: ser; }
-    .ofertas { grid-area: off; }
-    .videos { grid-area: vid; }
-    .formulario { grid-area: for; }
+
+    /* Asignación exacta de las clases de tu HTML a las áreas del mapa */
+    .q-somos    { grid-area: somos; }
+    .celulares  { grid-area: celu; }
+    .laptops    { grid-area: lap; }
+    .consolas   { grid-area: con; }
+    .servicios  { grid-area: serv; }
+    .ofertas    { grid-area: off; }
+    .videos     { grid-area: vid; }
+    .formulario { grid-area: form; }
 }
 
-/* Modo Impresión */
-
-/* Este bloque va al puro final del archivo */
+/* =========================================
+   3. IMPRESIÓN (Blanco y Negro)
+   ========================================= */
 @media print {
-    /* Forzamos que el fondo sea blanco y el texto negro */
     body { 
         background-color: white !important; 
-        color: black !important; 
-        padding: 0;
     }
-
-    /* Quitamos colores, sombras y bordes de colores a las cajas */
-    .caja { 
+    .item { 
         border: 1px solid black !important; 
         background-color: white !important; 
-        color: black !important;
+        color: black !important; 
         box-shadow: none !important; 
-         
-    /* ... tus estilos anteriores ... */
-     /* Obliga a la caja a estirarse al máximo del área asignada */
-}
-   
-
-    /* Opcional: Si quieres que el bloque "Quienes somos" no sea negro sólido al imprimir */
-    .quienes {
-        background-color: #eeeeee !important; /* Un gris muy suave para ahorrar tinta */
-        color: black !important;
     }
+    .q-somos {
+        background-color: #eeeeee !important;
+    }
+    
+}
+.ofertas {
+    border: 1px solid #999 !important;
+    background-color: white !important;
 }
